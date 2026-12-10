@@ -10,3 +10,4 @@ def divide(a, b):
 if __name__ == "__main__":
     print(add(2, 3))
     print(divide(10, 2))
+print(divide(1, 0))
