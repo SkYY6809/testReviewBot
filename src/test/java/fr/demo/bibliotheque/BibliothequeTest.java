@@ -69,4 +69,9 @@ class BibliothequeTest {
     void titreLePlusAncien() {
         assertEquals("Nana", bibliotheque.titreLePlusAncien());
     }
+
+    @Test
+    void nombreDeLivres() {
+        assertEquals(4, bibliotheque.nombreDeLivres());
+    }
 }
