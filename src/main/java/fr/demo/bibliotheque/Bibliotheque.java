@@ -102,6 +102,10 @@ public class Bibliotheque {
         return empruntsEnCours.stream().anyMatch(e -> e.livre().isbn().equals(isbn));
     }
 
+    public int nombreDeLivres() {
+        return catalogue.size();
+    }
+
     public List<Livre> rechercherParAuteur(String auteur) {
         var resultat = new ArrayList<Livre>();
         for (var livre : catalogue.values()) {
