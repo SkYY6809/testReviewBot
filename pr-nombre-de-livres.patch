@@ -1,0 +1,29 @@
+diff --git a/src/main/java/fr/demo/bibliotheque/Bibliotheque.java b/src/main/java/fr/demo/bibliotheque/Bibliotheque.java
+index 74f81e6..1deb874 100644
+--- a/src/main/java/fr/demo/bibliotheque/Bibliotheque.java
++++ b/src/main/java/fr/demo/bibliotheque/Bibliotheque.java
+@@ -102,6 +102,10 @@ public class Bibliotheque {
+         return empruntsEnCours.stream().anyMatch(e -> e.livre().isbn().equals(isbn));
+     }
+ 
++    public int nombreDeLivres() {
++        return catalogue.size();
++    }
++
+     public List<Livre> rechercherParAuteur(String auteur) {
+         var resultat = new ArrayList<Livre>();
+         for (var livre : catalogue.values()) {
+diff --git a/src/test/java/fr/demo/bibliotheque/BibliothequeTest.java b/src/test/java/fr/demo/bibliotheque/BibliothequeTest.java
+index be23acb..969583b 100644
+--- a/src/test/java/fr/demo/bibliotheque/BibliothequeTest.java
++++ b/src/test/java/fr/demo/bibliotheque/BibliothequeTest.java
+@@ -69,4 +69,9 @@ class BibliothequeTest {
+     void titreLePlusAncien() {
+         assertEquals("Nana", bibliotheque.titreLePlusAncien());
+     }
++
++    @Test
++    void nombreDeLivres() {
++        assertEquals(4, bibliotheque.nombreDeLivres());
++    }
+ }
